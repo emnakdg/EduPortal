@@ -16,7 +16,8 @@ public class DeleteTeacherNoteHandler : IRequestHandler<DeleteTeacherNoteCommand
 
     public async Task<bool> Handle(DeleteTeacherNoteCommand request, CancellationToken cancellationToken)
     {
-        var note = await _context.TeacherNotes.FirstOrDefaultAsync(n => n.Id == request.Id, cancellationToken);
+        var note = await _context.TeacherNotes
+            .FirstOrDefaultAsync(n => n.Id == request.Id && n.TeacherId == request.TeacherId, cancellationToken);
         if (note == null) return false;
 
         _context.TeacherNotes.Remove(note);

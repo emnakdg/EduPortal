@@ -66,8 +66,10 @@ public class StudentController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SubmitAssignment(int studentAssignmentId, int correctAnswers, int wrongAnswers, int emptyAnswers)
     {
+        var studentId = await GetStudentIdAsync();
         var result = await _mediator.Send(new SubmitAssignmentCommand(
             studentAssignmentId,
+            studentId,
             correctAnswers,
             wrongAnswers,
             emptyAnswers

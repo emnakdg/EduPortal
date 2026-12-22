@@ -16,7 +16,8 @@ public class UpdateAssignmentHandler : IRequestHandler<UpdateAssignmentCommand, 
 
     public async Task<bool> Handle(UpdateAssignmentCommand request, CancellationToken cancellationToken)
     {
-        var assignment = await _context.Assignments.FirstOrDefaultAsync(a => a.Id == request.Id, cancellationToken);
+        var assignment = await _context.Assignments
+            .FirstOrDefaultAsync(a => a.Id == request.Id && a.TeacherId == request.TeacherId, cancellationToken);
         if (assignment == null) return false;
 
         assignment.Title = request.Title;

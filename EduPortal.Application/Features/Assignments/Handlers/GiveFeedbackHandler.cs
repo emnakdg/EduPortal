@@ -17,7 +17,8 @@ public class GiveFeedbackHandler : IRequestHandler<GiveFeedbackCommand, bool>
     public async Task<bool> Handle(GiveFeedbackCommand request, CancellationToken cancellationToken)
     {
         var studentAssignment = await _context.StudentAssignments
-            .FirstOrDefaultAsync(sa => sa.Id == request.StudentAssignmentId, cancellationToken);
+            .FirstOrDefaultAsync(sa => sa.Id == request.StudentAssignmentId
+                && sa.Assignment.TeacherId == request.TeacherId, cancellationToken);
 
         if (studentAssignment == null) return false;
 

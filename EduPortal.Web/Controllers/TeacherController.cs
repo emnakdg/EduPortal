@@ -164,8 +164,9 @@ public class TeacherController : Controller
     {
         if (!ModelState.IsValid) return View(model);
 
+        var teacherId = await GetTeacherIdAsync();
         var result = await _mediator.Send(new UpdateAssignmentCommand(
-            model.Id, model.Title, model.Description,
+            model.Id, teacherId, model.Title, model.Description,
             model.QuestionCount, model.DueDate, model.Priority));
 
         if (result)
@@ -177,7 +178,8 @@ public class TeacherController : Controller
 
     public async Task<IActionResult> AssignmentDetail(int id)
     {
-        var detail = await _mediator.Send(new GetAssignmentDetailQuery(id));
+        var teacherId = await GetTeacherIdAsync();
+        var detail = await _mediator.Send(new GetAssignmentDetailQuery(id, teacherId));
         if (detail == null)
             return RedirectToAction("Assignments");
         return View(detail);
@@ -187,7 +189,11 @@ public class TeacherController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> GiveFeedback(int studentAssignmentId, string feedback, int assignmentId)
     {
-        await _mediator.Send(new GiveFeedbackCommand(studentAssignmentId, feedback));
+        var teacherId = await GetTeacherIdAsync();
+        var result = await _mediator.Send(new GiveFeedbackCommand(studentAssignmentId, teacherId, feedback));
+        if (!result)
+            return RedirectToAction("Assignments");
+
         TempData["success"] = "Geri bildirim kaydedildi!";
         return RedirectToAction("AssignmentDetail", new { id = assignmentId });
     }
@@ -196,7 +202,11 @@ public class TeacherController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteAssignment(int id)
     {
-        await _mediator.Send(new DeleteAssignmentCommand(id));
+        var teacherId = await GetTeacherIdAsync();
+        var result = await _mediator.Send(new DeleteAssignmentCommand(id, teacherId));
+        if (!result)
+            return RedirectToAction("Assignments");
+
         return RedirectToAction("Assignments", new { success = "Ödev silindi." });
     }
 
@@ -225,7 +235,11 @@ public class TeacherController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteNote(int id)
     {
-        await _mediator.Send(new DeleteTeacherNoteCommand(id));
+        var teacherId = await GetTeacherIdAsync();
+        var result = await _mediator.Send(new DeleteTeacherNoteCommand(id, teacherId));
+        if (!result)
+            return RedirectToAction("Notes");
+
         return RedirectToAction("Notes", new { success = "Not silindi." });
     }
 

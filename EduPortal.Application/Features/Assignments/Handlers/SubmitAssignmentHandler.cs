@@ -18,7 +18,8 @@ public class SubmitAssignmentHandler : IRequestHandler<SubmitAssignmentCommand, 
     public async Task<bool> Handle(SubmitAssignmentCommand request, CancellationToken cancellationToken)
     {
         var studentAssignment = await _context.StudentAssignments
-            .FirstOrDefaultAsync(sa => sa.Id == request.StudentAssignmentId, cancellationToken);
+            .FirstOrDefaultAsync(sa => sa.Id == request.StudentAssignmentId
+                && sa.StudentId == request.StudentId, cancellationToken);
 
         if (studentAssignment == null) return false;
 

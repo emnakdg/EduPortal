@@ -16,7 +16,8 @@ public class DeleteAssignmentHandler : IRequestHandler<DeleteAssignmentCommand, 
 
     public async Task<bool> Handle(DeleteAssignmentCommand request, CancellationToken cancellationToken)
     {
-        var assignment = await _context.Assignments.FirstOrDefaultAsync(a => a.Id == request.Id, cancellationToken);
+        var assignment = await _context.Assignments
+            .FirstOrDefaultAsync(a => a.Id == request.Id && a.TeacherId == request.TeacherId, cancellationToken);
         if (assignment == null) return false;
 
         assignment.IsDeleted = true;

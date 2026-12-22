@@ -22,7 +22,8 @@ public class GetAssignmentDetailHandler : IRequestHandler<GetAssignmentDetailQue
             .Include(a => a.Topic)
                 .ThenInclude(t => t.Unit)
                     .ThenInclude(u => u.Subject)
-            .FirstOrDefaultAsync(a => a.Id == request.AssignmentId, cancellationToken);
+            .FirstOrDefaultAsync(a => a.Id == request.AssignmentId
+                && a.TeacherId == request.TeacherId, cancellationToken);
 
         if (assignment == null) return null;
 
