@@ -429,8 +429,7 @@ namespace EduPortal.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("StudentId")
-                        .IsUnique();
+                    b.HasIndex("StudentId");
 
                     b.HasIndex("TeacherId");
 
@@ -745,8 +744,8 @@ namespace EduPortal.Infrastructure.Migrations
             modelBuilder.Entity("EduPortal.Domain.Entities.TeacherNote", b =>
                 {
                     b.HasOne("EduPortal.Domain.Entities.Student", "Student")
-                        .WithOne()
-                        .HasForeignKey("EduPortal.Domain.Entities.TeacherNote", "StudentId")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 

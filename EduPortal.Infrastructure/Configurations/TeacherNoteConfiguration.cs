@@ -20,8 +20,8 @@ namespace EduPortal.Infrastructure.Configurations
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(tn => tn.Student)
-                   .WithOne()
-                   .HasForeignKey<TeacherNote>(tn => tn.StudentId)
+                   .WithMany()
+                   .HasForeignKey(tn => tn.StudentId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasQueryFilter(tn => !tn.IsDeleted);
